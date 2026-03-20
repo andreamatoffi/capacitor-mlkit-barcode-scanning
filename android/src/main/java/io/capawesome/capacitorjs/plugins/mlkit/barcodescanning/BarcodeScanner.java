@@ -458,7 +458,7 @@ public class BarcodeScanner implements ImageAnalysis.Analyzer {
         List<Barcode> barcodesWithEnoughVotes = new ArrayList<>();
         for (Barcode barcode : barcodes) {
             Integer votes = voteForBarcode(barcode);
-            if (votes == null || votes >= 10) {
+            if (votes == null || votes >= 1) {
                 // Do not filter out barcodes without raw value.
                 barcodesWithEnoughVotes.add(barcode);
             }

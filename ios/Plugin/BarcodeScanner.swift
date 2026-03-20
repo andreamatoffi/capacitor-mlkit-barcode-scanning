@@ -279,7 +279,7 @@ typealias MLKitBarcodeScanner = MLKitBarcodeScanning.BarcodeScanner
     private func voteForBarcodes(barcodes: [Barcode]) -> [Barcode] {
         return barcodes.filter { barcode in
             if let votes = self.voteForBarcode(barcode: barcode) {
-                return votes >= 10
+                return votes >= 1
             } else {
                 // Do not filter out barcodes without raw value.
                 return true

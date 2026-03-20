@@ -82,6 +82,30 @@ When a newer upstream version is needed, the expected process is:
 
 If the upstream project eventually provides a better distribution path for this package, this repository can be retired in favor of that source.
 
+## Local changes to preserve
+
+This fork currently includes one behavior change compared to upstream `7.5.0`.
+
+### Barcode vote threshold
+
+The upstream implementation filters detected barcodes by requiring at least `10` votes before a barcode is considered stable enough to be returned.
+
+In this fork, that threshold was reduced from `10` to `1`.
+
+This means a barcode can be accepted from the first successful vote instead of waiting for repeated confirmations across frames.
+
+Files changed:
+
+- `android/src/main/java/io/capawesome/capacitorjs/plugins/mlkit/barcodescanning/BarcodeScanner.java`
+- `ios/Plugin/BarcodeScanner.swift`
+
+Details of the change:
+
+- Android: changed `if (votes == null || votes >= 10)` to `if (votes == null || votes >= 1)`
+- iOS: changed `return votes >= 10` to `return votes >= 1`
+
+When updating from upstream, explicitly check the barcode voting logic in both platform implementations and reapply this threshold change if the product still requires the same behavior.
+
 ## Notes
 
 - This repository is intentionally not the full `capacitor-mlkit` monorepo.
